@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ถึง... มะขาม 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #feada6 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 380px;
+            padding: 35px 25px 25px;
+            border-radius: 28px;
+            box-shadow: 0 15px 35px rgba(225, 29, 72, 0.2);
+            text-align: center;
+            border: 2px solid #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ปุ่มลำโพงแบบมินิมอล ไม่สะดุดตา */
+        .music-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 228, 230, 0.6);
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .emoji-icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+            display: inline-block;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        h2 {
+            font-family: 'Mitr', sans-serif;
+            font-size: 1.5rem;
+            color: #e11d48;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .sub-title {
+            color: #6b7280;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.3);
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(225, 29, 72, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-alt {
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+        }
+
+        .btn-alt:hover {
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn-back {
+            background: #f3f4f6;
+            color: #4b5563;
+            border: none;
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-back:hover {
+            background: #e5e7eb;
+        }
+
+        .highlight-name {
+            color: #e11d48;
+            font-weight: 600;
+        }
+
+        .message-box {
+            background: #fff1f2;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: left;
+            border: 1px solid #fecdd3;
+            line-height: 1.7;
+            color: #374151;
+            font-size: 0.95rem;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .decorative-heart {
+            color: #fb7185;
+            font-size: 0.85rem;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- ไอคอนลำโพงเล็กๆ มุมขวาบน -->
+        <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🔊</button>
+
+        <audio id="bgMusic" loop>
+            <source src=" moon.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- ================= หน้าที่ 1 ================= -->
+        <div id="page1" class="page active">
+            <div class="emoji-icon">🧸</div>
+            <h2>สวัสดี มะขาม 🌸</h2>
+            <p class="sub-title">เรามีของเล็กๆน้อยๆที่ไม่รู้ว่าเธอจะชอบมั้ย  เล่นมั้ยยย</p>
+            
+            <div class="btn-group">
+                <button class="btn" onclick="goToPage(2)">เล่น 🎈</button>
+                <button class="btn btn-alt" onclick="goToPage(3)">เล่น ✨</button>
+            </div>
+            <div class="decorative-heart">เราตั้งใจทำมาให้เธอ เราอยากให้เธอรู้ว่า เรายังพยายามตลอดนะ </div>
+        </div>
+
+        <!-- ================= หน้าที่ 2 ================= -->
+        <div id="page2" class="page">
+            <div class="emoji-icon">🎁</div>
+            <h2>ถึง... <span class="highlight-name">มะขาม</span> </h2>
+            
+            <div class="message-box">
+                คือออเราไปหาเเธอที่อุดร แต่เราไม่เจอเธอเลย เราซื้อขนมไปให้กะว่าจะเอาให้เธอแต่ไม่เจอกันเลย เราไม่กล้าไปหาเธอที่ห้องเพราะเรากลัวเธออึดอัด เราไม่อยากให้เธอกลัวเรา
+                <br><br>
+                เรายังจำคำที่เธอสอนเธอบอกได้อยู่ตลอดเลย เธอได้นอนบ้างมั้ยได้ดูแลสุขภาพมั้ย วิดพื้นขึ้นมั้ยยย เรารู้ตัวแล้วว่าเราอาจจะไม่มีโอกาสได้เจอกับเธออีกแล้ว เราเลยอยากทำเว็บนี้มาให้ มันจะกลายเป็นของเธอ ตลอดไป เราพยายามทำมันมากเลยนะ
+            </div>
+
+            <button class="btn-back" onclick="resetPage()">← กลับไปเลือกใหม่</button>
+        </div>
+
+        <!-- ================= หน้าที่ 3 ================= -->
+        <div id="page3" class="page">
+            <div class="emoji-icon">✨</div>
+            <h2>ถึง... <span class="highlight-name">มะขาม</span> </h2>
+            
+            <div class="message-box">
+                คิดถึงครับ นอยครับรู้สึกผิด อยากขอโทษครับ แต่เธอไม่อ่านเราเลย  เราอยากรู้ว่าตอนนี้เธอเป็นยังไงบ้างมีความสุขขึ้นมั้ยยยย  เราทำเว็บนี้ข้ามวันเลยเธอรู้มัั้ยยยยย746842134512357498798
+                <br><br>
+                ดูแลตัวเองด้วยนะอ้วนอ้วนอ้วนอ้วนอ้วนอ้วนอ้วน รู้สึกว่าตัวเองกวนขึ้นเยอะเลยอ่ะะ44864536 อย่าอ่านหนังสือหักโหมนะะพักบ้างงงงเหมือนเดิมที่เราเคยบออกคิดถึงนะ
+            </div>
+
+            <button class="btn-back" onclick="resetPage()">← กลับไปเลือกใหม่</button>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let isPlaying = false;
+
+        // สั่งให้เล่นเพลงทันทีที่แตะ/คลิกส่วนไหนก็ได้บนเว็บครั้งแรก
+        document.body.addEventListener('click', function startAudioOnFirstClick() {
+            if (!isPlaying) {
+                music.play().then(() => {
+                    isPlaying = true;
+                    musicBtn.innerText = "🔊";
+                }).catch(e => console.log(e));
+            }
+            // เล่นแล้วลบ event นี้ออกทันที
+            document.body.removeEventListener('click', startAudioOnFirstClick);
+        }, { once: true });
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerText = "🔇";
+                isPlaying = false;
+            } else {
+                music.play();
+                musicBtn.innerText = "🔊";
+                isPlaying = true;
+            }
+        }
+
+        function goToPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+
+        function resetPage() {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('page1').classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
